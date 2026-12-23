@@ -49,7 +49,7 @@ cases = {
     '(c) \texttt{toeppen}~($m=450$, $t_f=1$)', A_toep, eye(450), eye(450), eye(450), eye(450), 1.0, 50
 };
 
-fig = figure('Color', 'w', 'Position', [100, 100, 740, 290]);
+fig = figure('Color', 'w', 'Position', [100, 100, 740, 315]);
 layout = tiledlayout(fig, 1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
 
 colors = [
@@ -91,11 +91,11 @@ for ci = 1:size(cases, 1)
         end
     end
 
-    title(ax, title_str, 'Interpreter', 'latex', 'FontSize', 9.5);
-    xlabel(ax, '$t$', 'Interpreter', 'latex', 'FontSize', 9.5);
+    title(ax, title_str, 'Interpreter', 'latex', 'FontSize', 11.5);
+    xlabel(ax, '$t$', 'Interpreter', 'latex', 'FontSize', 11.5);
     if ci == 1
         ylabel(ax, 'Relative error / bound', ...
-            'Interpreter', 'latex', 'FontSize', 9.5);
+            'Interpreter', 'latex', 'FontSize', 11.5);
     end
     xlim(ax, [0, tf]);
     max_curve = max(tr.old_bnd);
@@ -118,7 +118,7 @@ for ci = 1:size(cases, 1)
     yticks(ax, 10.^(lmin:tick_step:lmax));
     grid(ax, 'on');
     box(ax, 'on');
-    set(ax, 'FontSize', 8.5);
+    set(ax, 'FontSize', 10.5);
 
     if ~isfinite(tr.unif_bnd)
         if strcmp(tr.unif_reason, 'rank_deficient')
@@ -129,7 +129,7 @@ for ci = 1:size(cases, 1)
             note_str = '$\omega_n \ge \min(1,\theta_f)$';
         end
         text(ax, 0.96, 0.92, note_str, ...
-            'Units', 'normalized', 'Interpreter', 'latex', 'FontSize', 7.5, ...
+            'Units', 'normalized', 'Interpreter', 'latex', 'FontSize', 9.5, ...
             'HorizontalAlignment', 'right', ...
             'BackgroundColor', [1 1 1 0.88], 'EdgeColor', [0.75 0.75 0.75], 'Margin', 2);
     end
@@ -145,7 +145,7 @@ lg = legend(handles, { ...
     'Two-cycle indicator', ...
     'Norm bound $\|\widetilde{D}(t)\|_2\|E_{\mathrm{CALE}}\|_2$', ...
     'Uniform $\omega_n/(\min(1,\theta_f)-\omega_n)$'}, ...
-    'Interpreter', 'latex', 'NumColumns', 3, 'Box', 'off', 'FontSize', 8.0);
+    'Interpreter', 'latex', 'NumColumns', 3, 'Box', 'off', 'FontSize', 9.8);
 lg.Layout.Tile = 'north';
 
 pdf_path = fullfile(fig_dir, 'loewner_bounds_time_evolution.pdf');
