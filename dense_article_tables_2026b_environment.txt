@@ -1,0 +1,8 @@
+MATLAB version: 26.2.0.3386108 (R2026b)
+Computer: PCWIN64
+maxNumCompThreads: 1
+Mode: core
+Random seed: 20260516 twister
+Timestamp: 2026-12-22 22:24:37
+Timing rule: median wall-clock time for repeated MSA/RMDE-BS runs; one wall-clock run for BDF, ROS, and ode45.
+ode15s rule: recorded as out-of-memory/not-run as in the manuscript dense tables.
