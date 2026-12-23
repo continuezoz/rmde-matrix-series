@@ -82,7 +82,7 @@ Each experiment, figure script, and unit test also bootstraps `setup_paths()` au
 - `wachspress_shifts_analytic.m`: analytic real Wachspress ADI minimax shifts on an interval or sector using `ellipke`/`ellipj`.
 - `lradi_sparse_lowrank_profiled.m`, `lradi_diag_lowrank_profiled.m`: cached multi-shift LR-ADI routines for sparse and diagonal operators.
 - `select_penzl_ritz_shifts.m`: Arnoldi/Ritz shift selection for adaptive LR-ADI.
-- `time_online_feedback_action.m`: matrix-free right-preconditioned GMRES + Taylor exponential online timing for ten-node LQR/filter gains $\widetilde P(t_j)B$.
+- `time_online_feedback_action.m`: matrix-free left-preconditioned GMRES + Taylor exponential online timing for ten-node LQR/filter gains $\widetilde P(t_j)B$.
 - `rmde_grid_residual_exact_lowrank.m` and `rmde_acceptance_diagnostic_row.m`: deterministic thin-QR signed-factor RMDE residual evaluator (Proposition 6.3) and acceptance diagnostics helper.
 
 ### Optional Script
