@@ -231,7 +231,29 @@ for ci = 1:size(cases, 1)
     X = lyap(Ac, -V); X = 0.5 * (X + X.');
 
     ev = eig(Ac);
-    q = sqrt(max(abs(ev)) * min(abs(ev)));
+    r_eig = abs(ev); rmin_eig = min(r_eig); rmax_eig = max(r_eig);
+    if all(imag(ev) == 0) || rmin_eig == rmax_eig
+        q = sqrt(rmax_eig * rmin_eig);
+    else
+        phi_gs = (sqrt(5) - 1) / 2;
+        lo_gs = log(rmin_eig); hi_gs = log(rmax_eig);
+        x1_gs = hi_gs - phi_gs * (hi_gs - lo_gs);
+        x2_gs = lo_gs + phi_gs * (hi_gs - lo_gs);
+        q1_gs = exp(x1_gs); f1_gs = max(abs((q1_gs - ev) ./ (q1_gs + ev)).^2);
+        q2_gs = exp(x2_gs); f2_gs = max(abs((q2_gs - ev) ./ (q2_gs + ev)).^2);
+        for it_gs = 1:65
+            if f1_gs < f2_gs
+                hi_gs = x2_gs; x2_gs = x1_gs; f2_gs = f1_gs;
+                x1_gs = hi_gs - phi_gs * (hi_gs - lo_gs);
+                q1_gs = exp(x1_gs); f1_gs = max(abs((q1_gs - ev) ./ (q1_gs + ev)).^2);
+            else
+                lo_gs = x1_gs; x1_gs = x2_gs; f1_gs = f2_gs;
+                x2_gs = lo_gs + phi_gs * (hi_gs - lo_gs);
+                q2_gs = exp(x2_gs); f2_gs = max(abs((q2_gs - ev) ./ (q2_gs + ev)).^2);
+            end
+        end
+        q = exp(0.5 * (lo_gs + hi_gs));
+    end
     W = inv(q * eye(m) + Ac);
     Ahat = W * (q * eye(m) - Ac);
     Qhat = 2 * q * W * V * W.'; Qhat = 0.5 * (Qhat + Qhat.');

@@ -74,7 +74,7 @@ Each experiment, figure script, and unit test also bootstraps `setup_paths()` au
 ## Core Solvers and Helpers
 
 ### Dense (`src/dense/`)
-- `solve_rmde_msa.m`: dense squared Smith RMDE-MSA solver (Algorithm 6.1) with $\mathcal{O}(m^2)$ Cayley formation, certified Frobenius block-tail check, Cholesky backward loop, and retry cap.
+- `solve_rmde_msa.m`: dense squared Smith RMDE-MSA solver (Algorithm 6.1) with optimal real shift $q^\star$ (closed-form $q_s$ for real spectra; 65-step golden-section search on $\ln q$ for complex spectra, Proposition 4.2), $\mathcal{O}(m^2)$ Cayley formation, certified Frobenius block-tail check, Cholesky backward loop, and retry cap.
 - `solve_rmde_bs.m`: dense RMDE-BS baseline using MATLAB's native `lyap` (Bartels--Stewart) and the unified Cholesky backward loop.
 - `solve_rmde_ke.m`, `solve_rmde_bdf2_bs.m`, `solve_rmde_ros2_bs.m`, `solve_rmde_ode.m`, `dsym_dpsd.m`: reference Kalman--Englar solver, time-stepping baselines, and symmetry/PSD defect metrics.
 

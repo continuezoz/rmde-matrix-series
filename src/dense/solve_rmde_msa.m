@@ -57,11 +57,36 @@ A_check = A - BRB * P_a_minus;
 % Spectral Analysis and Scaling
 eig_A_check = eig(A_check);
 abs_eig_A_check = abs(eig_A_check);
+% Optimal real shift q* in [rmin, rmax] (closed-form q_s for real spectra)
 max_eig_val = max(abs_eig_A_check);
 min_eig_val = min(abs_eig_A_check);
-
-% Geometric mean scaling factor q
-q = sqrt(max_eig_val * min_eig_val);
+if all(imag(eig_A_check) == 0) || min_eig_val == max_eig_val
+    q = sqrt(max_eig_val * min_eig_val);
+else
+    phi_gs = (sqrt(5) - 1) / 2;
+    lo_gs = log(min_eig_val);
+    hi_gs = log(max_eig_val);
+    x1_gs = hi_gs - phi_gs * (hi_gs - lo_gs);
+    x2_gs = lo_gs + phi_gs * (hi_gs - lo_gs);
+    q1_gs = exp(x1_gs);
+    f1_gs = max(abs((q1_gs - eig_A_check) ./ (q1_gs + eig_A_check)).^2);
+    q2_gs = exp(x2_gs);
+    f2_gs = max(abs((q2_gs - eig_A_check) ./ (q2_gs + eig_A_check)).^2);
+    for it_gs = 1:65
+        if f1_gs < f2_gs
+            hi_gs = x2_gs; x2_gs = x1_gs; f2_gs = f1_gs;
+            x1_gs = hi_gs - phi_gs * (hi_gs - lo_gs);
+            q1_gs = exp(x1_gs);
+            f1_gs = max(abs((q1_gs - eig_A_check) ./ (q1_gs + eig_A_check)).^2);
+        else
+            lo_gs = x1_gs; x1_gs = x2_gs; f1_gs = f2_gs;
+            x2_gs = lo_gs + phi_gs * (hi_gs - lo_gs);
+            q2_gs = exp(x2_gs);
+            f2_gs = max(abs((q2_gs - eig_A_check) ./ (q2_gs + eig_A_check)).^2);
+        end
+    end
+    q = exp(0.5 * (lo_gs + hi_gs));
+end
 if ~(isfinite(q) && q > 0)
     error('MSA scaling q must be positive and finite; got %.16e.', q);
 end
